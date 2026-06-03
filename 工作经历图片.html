@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作经历图片 - 陈琳婷</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        .top-bar {
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, #60a5fa 100%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* 页面标题 */
+        .page-header {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .page-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .page-header-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+        }
+
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .page-header p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37,99,235,0.4);
+        }
+
+        /* 经历卡片 */
+        .exp-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 28px 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .exp-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .exp-time {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 500;
+            background: rgba(37,99,235,0.08);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .exp-role {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .exp-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .exp-images img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            object-fit: contain;
+            background: #f0f0f0;
+        }
+
+        .exp-img-label {
+            width: 100%;
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .exp-card:nth-child(2) { animation-delay: 0.1s; }
+        .exp-card:nth-child(3) { animation-delay: 0.2s; }
+        .exp-card:nth-child(4) { animation-delay: 0.3s; }
+
+        @media (max-width: 640px) {
+            .container { padding: 20px 16px; }
+            .page-header { padding: 24px; flex-direction: column; align-items: flex-start; }
+            .exp-card { padding: 20px; }
+            .exp-images { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <div class="container">
+        <!-- 页面标题 -->
+        <div class="page-header">
+            <div class="page-header-left">
+                <div class="page-header-icon"><i class="fas fa-briefcase"></i></div>
+                <div>
+                    <h1>工作经历图片</h1>
+                    <p>陈琳婷 · 工作经历相关证明图片</p>
+                </div>
+            </div>
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                返回首页
+            </a>
+        </div>
+
+        <!-- 经历2 -->
+        <div class="exp-card">
+            <div class="exp-header">
+                <div class="exp-title">小红书 · 个人游戏分享类账号</div>
+                <div class="exp-time">个人运营</div>
+            </div>
+            <div class="exp-role">内容创作者 · 获赞与收藏 2w+ · 粉丝 539</div>
+            <div class="exp-images">
+                <img src="img_gaming_account.jpg" alt="桃桃游戏 - 小红书游戏分享账号">
+            </div>
+        </div>
+
+        <!-- 经历3 -->
+        <div class="exp-card">
+            <div class="exp-header">
+                <div class="exp-title">小红书 · 个人文案类账号（2个）</div>
+                <div class="exp-time">个人运营</div>
+            </div>
+            <div class="exp-role">内容创作者 · 账号1: 9.3w+赞藏 · 账号2: 6.4w+赞藏 · 粉丝 4w+</div>
+            <div class="exp-images">
+                <div style="width: 100%;">
+                    <div class="exp-img-label">账号1：Acid / 小陈老师 · 获赞与收藏 9.3w+ · 粉丝 4511</div>
+                    <img src="img_writing_account1.jpg" alt="Acid - 小红书文案类账号1">
+                </div>
+                <div style="width: 100%; margin-top: 16px;">
+                    <div class="exp-img-label">账号2：大小姐成长日记 · 获赞与收藏 6.4w+ · 粉丝 4w</div>
+                    <img src="img_writing_account2.jpg" alt="大小姐成长日记 - 小红书文案类账号2">
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <a href="蓝月亮_网页版简介.html" class="back-btn" style="margin-top: 0;">
+                <i class="fas fa-arrow-left"></i>
+                返回简历
+            </a>
+            <p style="margin-top: 16px;">陈琳婷 · 工作经历图片</p>
+        </div>
+    </div>
+</body>
+</html>

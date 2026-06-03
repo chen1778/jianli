@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈琳婷 - 个人简历</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+            --radius: 16px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* 顶部装饰条 */
+        .top-bar {
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, #60a5fa 100%);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* 头部区域 */
+        .header {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(37,99,235,0.08) 0%, transparent 100%);
+            border-radius: 0 0 0 100%;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #e8eef5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px rgba(37,99,235,0.25);
+            overflow: hidden;
+            position: relative;
+            border: 3px solid white;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-info h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .header-info .subtitle {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 24px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .contact-item i {
+            width: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        /* 板块通用样式 */
+        .section {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 32px 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-header-right {
+            margin-left: auto;
+        }
+
+        .section-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: rgba(37,99,235,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .section-link:hover {
+            background: rgba(37,99,235,0.15);
+            transform: translateY(-1px);
+        }
+
+        .section-link i {
+            font-size: 13px;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* 教育背景 */
+        .edu-card {
+            background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+            border-radius: var(--radius-sm);
+            padding: 24px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .edu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .edu-school {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .edu-time {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 500;
+            background: rgba(37,99,235,0.1);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .edu-detail {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .edu-gpa {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .edu-courses {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .edu-courses-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .edu-courses-list {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* 工作经历 */
+        .timeline {
+            position: relative;
+            padding-left: 28px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--border) 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -24px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+        }
+
+        .timeline-content {
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            padding: 20px 24px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .timeline-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .timeline-time {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .timeline-role {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .timeline-desc {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .timeline-desc ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-desc li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 6px;
+        }
+
+        .timeline-desc li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary-light);
+        }
+
+        /* 图片占位区域 */
+        .image-placeholder {
+            margin-top: 16px;
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-sm);
+            padding: 32px;
+            text-align: center;
+            background: #fafbfc;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .image-placeholder:hover {
+            border-color: var(--primary-light);
+            background: #f0f7ff;
+        }
+
+        .image-placeholder i {
+            font-size: 32px;
+            color: var(--border);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .image-placeholder:hover i {
+            color: var(--primary-light);
+        }
+
+        .image-placeholder-text {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .image-placeholder-hint {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        /* 校园经历 */
+        .award-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            color: #92400e;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .award-badge i {
+            font-size: 12px;
+        }
+
+        /* 技能标签 */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: var(--primary-dark);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid rgba(37,99,235,0.15);
+        }
+
+        /* 自我评价 */
+        .eval-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .eval-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eval-list li:last-child {
+            border-bottom: none;
+        }
+
+        .eval-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .eval-text {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        /* 导航按钮 */
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37,99,235,0.4);
+        }
+
+        .nav-btn i {
+            font-size: 14px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .header {
+                padding: 32px 24px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+
+            .section {
+                padding: 24px;
+            }
+
+            .edu-header,
+            .timeline-header {
+                flex-direction: column;
+            }
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.1s; }
+        .section:nth-child(3) { animation-delay: 0.2s; }
+        .section:nth-child(4) { animation-delay: 0.3s; }
+        .section:nth-child(5) { animation-delay: 0.4s; }
+        .section:nth-child(6) { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <div class="container">
+        <!-- 头部信息 -->
+        <div class="header">
+            <div class="header-content">
+                <div class="avatar" title="个人照片">
+                    <img src="avatar.jpg" alt="陈琳婷" id="avatar-img" style="display: block;">
+                </div>
+                <div class="header-info">
+                    <h1>陈琳婷</h1>
+                    <div class="subtitle">商务数据分析与应用专业 | 广东科学技术职业学院</div>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <i class="fas fa-venus"></i>
+                            <span>女 | 汉族 | 2004年12月</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>18125976951</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>1838509909@qq.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>专科在读 (2024-2027)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 教育背景 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-university"></i></div>
+                <h2 class="section-title">教育背景</h2>
+            </div>
+            <div class="edu-card">
+                <div class="edu-header">
+                    <div class="edu-school">广东科学技术职业学院 · 商学院</div>
+                    <div class="edu-time">2024.09 - 2027.06</div>
+                </div>
+                <div class="edu-detail">商务数据分析与应用专业 | 专科</div>
+                <div class="edu-gpa">
+                    <i class="fas fa-star"></i>
+                    <span>GPA: 3.95</span>
+                </div>
+                <div style="margin-top: 8px; font-size: 14px; color: var(--primary); font-weight: 500;">
+                    <i class="fas fa-trophy" style="margin-right: 6px;"></i>获得"广科学习之星" "广科技能之星"
+                </div>
+                <div class="edu-courses">
+                    <div class="edu-courses-title">主修课程</div>
+                    <div class="edu-courses-list">市场数据分析、全渠道电商课程、数据可视化、消费者行为与分析、数据库技术与应用等</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 工作经历 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-briefcase"></i></div>
+                <h2 class="section-title">工作经历</h2>
+                <div class="section-header-right">
+                    <a href="工作经历图片.html" class="section-link">
+                        <i class="fas fa-images"></i>
+                        查看图片
+                    </a>
+                </div>
+            </div>
+            <div class="timeline">
+                <!-- 经历1 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-title">广东雅师姐家纺有限公司</div>
+                            <div class="timeline-time">2024.06 - 2024.09</div>
+                        </div>
+                        <div class="timeline-role">运营兼客服</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li>负责布置策划并拍摄该公司的商品上货在网上销售，处理商品售前问题</li>
+                                <li>个人运营的小红书账号总笔记浏览量破百万，多篇笔记浏览量破十万</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 经历2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-title">小红书 · 个人游戏分享类账号</div>
+                            <div class="timeline-time">个人运营</div>
+                        </div>
+                        <div class="timeline-role">内容创作者</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li>负责内容选题、文案撰写与发布</li>
+                                <li>累计获赞与收藏 2w+，粉丝数 539</li>
+                                <li>多篇笔记浏览量破万，通过平台合作实现收益 500+</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 经历3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-title">小红书 · 个人文案类账号（2个）</div>
+                            <div class="timeline-time">个人运营</div>
+                        </div>
+                        <div class="timeline-role">内容创作者</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li>负责内容选题、文案撰写与发布</li>
+                                <li>账号1：累计获赞与收藏 9.3w+，粉丝数 4511</li>
+                                <li>账号2：累计获赞与收藏 6.4w+，粉丝数 4w</li>
+                                <li>多篇笔记浏览量破 20 万，多篇笔记点赞破万</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 校园经历 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-school"></i></div>
+                <h2 class="section-title">校园经历</h2>
+            </div>
+            <div class="timeline">
+                <!-- 经历1 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-title">学创杯创业大赛</div>
+                            <div class="timeline-time">2025</div>
+                        </div>
+                        <div class="timeline-role">队长</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li>统筹团队完成商业模拟运营项目</li>
+                                <li>具备项目统筹、流程把控与团队协作能力</li>
+                            </ul>
+                        </div>
+                        <div class="award-badge">
+                            <i class="fas fa-medal"></i>
+                            <span>省级一等奖、全国总决赛二等奖</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 经历2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-title">广东省职业院校学生专业技能大赛</div>
+                            <div class="timeline-time">2025 - 2026</div>
+                        </div>
+                        <div class="timeline-role">团队成员</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li>参与企业经营与模拟项目</li>
+                                <li>强化了协作与细节把控能力</li>
+                            </ul>
+                        </div>
+                        <div class="award-badge">
+                            <i class="fas fa-medal"></i>
+                            <span>校级一等奖、省级二等奖</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 经历3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-title">Itmc电子商务沙盘</div>
+                            <div class="timeline-time">2025</div>
+                        </div>
+                        <div class="timeline-role">个人赛</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li>独立完成电商运营模拟</li>
+                                <li>期末考核班级第一，熟悉运营流程与数据逻辑</li>
+                            </ul>
+                        </div>
+                        <div class="award-badge">
+                            <i class="fas fa-trophy"></i>
+                            <span>班级第一名</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人技能 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-tools"></i></div>
+                <h2 class="section-title">个人技能</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-tag">小红书账号运营</div>
+                <div class="skill-tag">内容创作与文案撰写</div>
+                <div class="skill-tag">Office 办公软件</div>
+                <div class="skill-tag">飞书协作</div>
+                <div class="skill-tag">WPS 多维表格</div>
+                <div class="skill-tag">数据分析</div>
+                <div class="skill-tag">电商运营</div>
+                <div class="skill-tag">团队协作</div>
+            </div>
+        </div>
+
+        <!-- 自我评价 -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-icon"><i class="fas fa-user"></i></div>
+                <h2 class="section-title">自我评价</h2>
+            </div>
+            <ul class="eval-list">
+                <li>
+                    <div class="eval-num">1</div>
+                    <div class="eval-text">本人性格稳重，比较细心有耐心，学习能力良好</div>
+                </li>
+                <li>
+                    <div class="eval-num">2</div>
+                    <div class="eval-text">具有较强的抗压能力，富有团队合作精神，责任心强，认真对待工作</div>
+                </li>
+                <li>
+                    <div class="eval-num">3</div>
+                    <div class="eval-text">具备长期深耕内容输出的自律习惯，目标执行力突出</div>
+                </li>
+                <li>
+                    <div class="eval-num">4</div>
+                    <div class="eval-text">拥有电商沙盘运营、创业竞赛组队实操经历，做事条理清晰，具备良好的团队协作能力与落地执行力</div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <a href="index.html" class="nav-btn" style="margin-bottom: 16px;">
+                <i class="fas fa-arrow-left"></i>
+                返回封面
+            </a>
+            <p>陈琳婷 · 个人简历 · 期待与您的合作</p>
+        </div>
+    </div>
+</body>
+</html>

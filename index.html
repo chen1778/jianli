@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陈琳婷 - 个人简历</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 顶部装饰条 - 与简历一致 */
+        .top-bar {
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, #60a5fa 100%);
+        }
+
+        /* 柔和背景装饰 */
+        .bg-decor {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+            z-index: 0;
+            animation: softFloat 10s ease-in-out infinite;
+        }
+
+        .bg-decor-1 {
+            width: 350px;
+            height: 350px;
+            background: var(--primary-light);
+            top: -80px;
+            right: -60px;
+        }
+
+        .bg-decor-2 {
+            width: 280px;
+            height: 280px;
+            background: #60a5fa;
+            bottom: -60px;
+            left: -60px;
+            animation-delay: -5s;
+        }
+
+        .bg-decor-3 {
+            width: 200px;
+            height: 200px;
+            background: #93c5fd;
+            top: 40%;
+            left: 10%;
+            animation-delay: -3s;
+            opacity: 0.08;
+        }
+
+        @keyframes softFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(15px, -10px) scale(1.05); }
+            66% { transform: translate(-10px, 15px) scale(0.97); }
+        }
+
+        /* 浮动小圆点 */
+        .floating-dots {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--primary-light);
+            opacity: 0;
+            animation: dotFloat linear infinite;
+        }
+
+        @keyframes dotFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-10vh) scale(1);
+            }
+        }
+
+        /* 主内容 */
+        .cover-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 6px);
+            padding: 40px 24px;
+        }
+
+        /* 卡片容器 */
+        .cover-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 48px 56px;
+            box-shadow: 0 8px 32px rgba(37,99,235,0.08), 0 2px 8px rgba(0,0,0,0.04);
+            text-align: center;
+            max-width: 520px;
+            width: 100%;
+            opacity: 0;
+            animation: cardAppear 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* 头像 */
+        .avatar-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 28px;
+        }
+
+        .avatar-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 8px 24px rgba(37,99,235,0.15);
+            transition: transform 0.4s ease;
+        }
+
+        .avatar-circle:hover {
+            transform: scale(1.05);
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 柔和呼吸光环 */
+        .avatar-glow {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+            border: 2px solid rgba(37,99,235,0.15);
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.06); opacity: 1; }
+        }
+
+        /* 文字 */
+        .cover-name {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.5s forwards;
+        }
+
+        .cover-subtitle {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.65s forwards;
+        }
+
+        /* 分隔线 */
+        .cover-divider {
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            border-radius: 2px;
+            margin: 0 auto 20px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.75s forwards;
+        }
+
+        /* 标签 */
+        .cover-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 0.85s forwards;
+        }
+
+        .cover-tag {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--primary);
+            background: #eff6ff;
+            border: 1px solid rgba(37,99,235,0.12);
+            transition: all 0.3s ease;
+        }
+
+        .cover-tag:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .cover-tag i {
+            margin-right: 5px;
+            font-size: 11px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 按钮 */
+        .enter-btn-wrapper {
+            opacity: 0;
+            animation: fadeUp 0.7s ease 1s forwards;
+        }
+
+        .enter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 40px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: 0 4px 16px rgba(37,99,235,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(37,99,235,0.3);
+        }
+
+        .enter-btn:active {
+            transform: translateY(0);
+        }
+
+        .enter-btn i {
+            font-size: 14px;
+            transition: transform 0.3s ease;
+        }
+
+        .enter-btn:hover i {
+            transform: translateX(3px);
+        }
+
+        /* 底部 */
+        .cover-footer {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #94a3b8;
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeUp 0.7s ease 1.3s forwards;
+            z-index: 1;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            .cover-card {
+                padding: 36px 28px;
+                margin: 0 16px;
+            }
+            .cover-name { font-size: 26px; }
+            .avatar-circle { width: 110px; height: 110px; }
+            .enter-btn { padding: 12px 32px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <!-- 柔和背景 -->
+    <div class="bg-decor bg-decor-1"></div>
+    <div class="bg-decor bg-decor-2"></div>
+    <div class="bg-decor bg-decor-3"></div>
+
+    <!-- 浮动小圆点 -->
+    <div class="floating-dots" id="floating-dots"></div>
+
+    <!-- 主内容 -->
+    <div class="cover-content">
+        <div class="cover-card">
+            <div class="avatar-wrapper">
+                <div class="avatar-glow"></div>
+                <div class="avatar-circle">
+                    <img src="avatar.jpg" alt="陈琳婷">
+                </div>
+            </div>
+
+            <h1 class="cover-name">陈琳婷</h1>
+            <p class="cover-subtitle">商务数据分析与应用 · 广东科学技术职业学院</p>
+
+            <div class="cover-divider"></div>
+
+            <div class="cover-tags">
+                <span class="cover-tag"><i class="fas fa-star"></i>GPA 3.95</span>
+                <span class="cover-tag"><i class="fas fa-trophy"></i>广科学习之星</span>
+                <span class="cover-tag"><i class="fas fa-trophy"></i>广科技能之星</span>
+                <span class="cover-tag"><i class="fas fa-pen-fancy"></i>小红书运营</span>
+                <span class="cover-tag"><i class="fas fa-chart-line"></i>数据分析</span>
+            </div>
+
+            <div class="enter-btn-wrapper">
+                <a href="蓝月亮_网页版简介.html" class="enter-btn">
+                    查看我的简历
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="cover-footer">PORTFOLIO · 2025</div>
+
+    <script>
+        // 生成柔和浮动小圆点
+        const dotsContainer = document.getElementById('floating-dots');
+        const dotCount = 15;
+
+        for (let i = 0; i < dotCount; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'floating-dot';
+            const size = Math.random() * 6 + 3;
+            dot.style.width = size + 'px';
+            dot.style.height = size + 'px';
+            dot.style.left = Math.random() * 100 + '%';
+            dot.style.animationDuration = (Math.random() * 12 + 10) + 's';
+            dot.style.animationDelay = (Math.random() * 10) + 's';
+            dotsContainer.appendChild(dot);
+        }
+    </script>
+</body>
+</html>
