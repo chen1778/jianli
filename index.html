@@ -138,18 +138,7 @@
             max-width: 520px;
             width: 100%;
             opacity: 0;
-            animation: cardAppear 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
-        }
-
-        @keyframes cardAppear {
-            from {
-                opacity: 0;
-                transform: translateY(30px) scale(0.96);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            animation: fadeUp 0.8s ease 0.2s forwards;
         }
 
         /* 头像 */
@@ -196,22 +185,17 @@
             50% { transform: scale(1.06); opacity: 1; }
         }
 
-        /* 文字 */
         .cover-name {
             font-size: 30px;
             font-weight: 700;
             color: var(--text);
             margin-bottom: 6px;
-            opacity: 0;
-            animation: fadeUp 0.7s ease 0.5s forwards;
         }
 
         .cover-subtitle {
             font-size: 15px;
             color: var(--text-light);
             margin-bottom: 20px;
-            opacity: 0;
-            animation: fadeUp 0.7s ease 0.65s forwards;
         }
 
         /* 分隔线 */
@@ -221,8 +205,6 @@
             background: linear-gradient(90deg, var(--primary), var(--primary-light));
             border-radius: 2px;
             margin: 0 auto 20px;
-            opacity: 0;
-            animation: fadeUp 0.7s ease 0.75s forwards;
         }
 
         /* 标签 */
@@ -232,8 +214,6 @@
             justify-content: center;
             gap: 8px;
             margin-bottom: 32px;
-            opacity: 0;
-            animation: fadeUp 0.7s ease 0.85s forwards;
         }
 
         .cover-tag {
@@ -269,8 +249,6 @@
 
         /* 按钮 */
         .enter-btn-wrapper {
-            opacity: 0;
-            animation: fadeUp 0.7s ease 1s forwards;
         }
 
         .enter-btn {
@@ -315,8 +293,6 @@
             font-size: 12px;
             color: #94a3b8;
             letter-spacing: 2px;
-            opacity: 0;
-            animation: fadeUp 0.7s ease 1.3s forwards;
             z-index: 1;
         }
 
